@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You ❤️</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #2b0910;
+      color: #f8ece4;
+      font-family: 'Georgia', serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      text-align: center;
+    }
+    .card {
+      max-width: 420px;
+      width: 100%;
+      background: #3d0d17;
+      border: 1px solid #d4af37;
+      border-radius: 16px;
+      padding: 30px 20px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+    }
+    .hidden { display: none; }
+
+    h1 { font-size: 1.5rem; color: #f5d79b; margin-bottom: 10px; }
+
+    /* Countdown */
+    .timer {
+      display: flex;
+      justify-content: space-around;
+      margin: 25px 0;
+      font-family: sans-serif;
+      gap: 8px;
+    }
+    .time-box {
+      background: #2b0910;
+      border: 1px solid #a8872b;
+      border-radius: 10px;
+      padding: 12px 8px;
+      flex: 1;
+      min-width: 62px;
+    }
+    .time-box span {
+      display: block;
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #f5d79b;
+    }
+    .time-box small { font-size: 0.75rem; color: #e2c9be; }
+
+    /* Envelope */
+    .envelope {
+      background: #6b1523;
+      border-radius: 12px;
+      padding: 40px 20px;
+      margin: 20px 0;
+      cursor: pointer;
+      border: 1px solid #d4af37;
+      transition: transform 0.3s;
+    }
+    .envelope:hover { transform: scale(1.03); }
+    .seal {
+      width: 55px;
+      height: 55px;
+      background: radial-gradient(circle, #f5d79b, #b88a1e);
+      border-radius: 50%;
+      margin: 0 auto 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      color: #3d0d17;
+      font-weight: bold;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    }
+
+    /* Letter & Content */
+    .letter {
+      background: #f6efe6;
+      color: #2b0910;
+      border-radius: 10px;
+      padding: 20px;
+      margin: 20px 0;
+      line-height: 1.6;
+      text-align: left;
+      overflow-wrap: anywhere;
+    }
+    .photos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 20px 0;
+    }
+    .photos img {
+      width: 100%;
+      height: 130px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 3px solid #f6efe6;
+    }
+    .song-btn {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 12px 24px;
+      background: #d4af37;
+      color: #2b0910;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 30px;
+      font-family: sans-serif;
+    }
+    .back-btn {
+      display: inline-block;
+      margin-top: 12px;
+      background: transparent;
+      color: #f5d79b;
+      border: 1px solid #d4af37;
+      padding: 8px 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-family: sans-serif;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. شاشة القفل (العداد التنازلي) -->
+  <div class="card" id="lock-screen">
+    <h1>Something special is waiting...</h1>
+    <p>Unlocks on January 1, 2027 at 00:00</p>
+    <div class="timer">
+      <div class="time-box"><span id="days">00</span><small>Days</small></div>
+      <div class="time-box"><span id="hours">00</span><small>Hours</small></div>
+      <div class="time-box"><span id="minutes">00</span><small>Min</small></div>
+      <div class="time-box"><span id="seconds">00</span><small>Sec</small></div>
+    </div>
+    <p style="font-size:0.85rem; opacity:0.8;">Come back when the timer hits zero ❤️</p>
+  </div>
+
+  <!-- 2. شاشة الغلاف -->
+  <div class="card hidden" id="envelope-screen">
+    <h1>Open it</h1>
+    <div class="envelope" onclick="openGift()">
+      <div class="seal">❤</div>
+      <p>Tap to open your letter</p>
+    </div>
+  </div>
+
+  <!-- 3. محتوى الرسالة والتصاور والأغنية -->
+  <div class="card hidden" id="content-screen">
+    <h1>To My Fav Person</h1>
+    <div class="letter">
+      <p>
+        2024 2025 2026 Lyoumm bch nod5louu 2027 m3a b3thna w ena maaya ahsen es2en fi denya nhebek barcha rouuuhi 
+Bnty lmzyena hbyt n9oleeek raaabi yfadhleeeek liya 3inaya zouz  ena raani dima maaak w raaabi y5alik liyaaa nheeebk barcha ya rouuuh papteeek 😍😍😍 nchallh bideyt 3am el kolha njeeeh w hob w el farha tastoustyyy nchallh raabi yjah bntyy fel bac nhebk barcha w lovee youu l’amour 🫶🫶🫶🫶<br><br>
+        Happy New Year 2027! Every moment with you feels special. Here's to another year of memories together.
+      </p>
+    </div>
+
+    <div class="photos">
+      <img src="WhatsApp Image 2026-12-28 at 5.40.45 PM (1).jpeg" alt="Memory 1">
+      <img src="WhatsApp Image 2026-12-28 at 5.40.45 PM.jpeg" alt="Memory 2">
+    </div>
+
+    <a class="song-btn" href="https://youtu.be/iggmiF7DNoM" target="_blank">
+      🎵 Click here to listen to our song
+    </a>
+    <br>
+    <button class="back-btn" onclick="closeGift()">Back to envelope</button>
+  </div>
+
+  <script>
+    // وقت الفتح: 01/01/2027 00:00 بتوقيت تونس (UTC+1)
+    const targetDate = new Date("2027-01-01T00:00:00+01:00").getTime();
+
+    function updateCountdown() {
+      const now = Date.now();
+      const distance = targetDate - now;
+
+      if (distance <= 0) {
+        clearInterval(timer);
+        document.getElementById("lock-screen").classList.add("hidden");
+        document.getElementById("envelope-screen").classList.remove("hidden");
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("days").textContent = String(days).padStart(2, "0");
+      document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+    }
+
+    updateCountdown();
+    const timer = setInterval(updateCountdown, 1000);
+
+    function openGift() {
+      document.getElementById("envelope-screen").classList.add("hidden");
+      document.getElementById("content-screen").classList.remove("hidden");
+    }
+
+    function closeGift() {
+      document.getElementById("content-screen").classList.add("hidden");
+      document.getElementById("envelope-screen").classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>
